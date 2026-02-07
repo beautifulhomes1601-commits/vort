@@ -187,37 +187,11 @@ table td {
     border-bottom: 1px solid #ddd;
 }
 
-/* BLURRED BODY */
-tbody {
+/* BLURRED TABLE BODY ONLY */
+tbody.blur {
     filter: blur(6px);
     pointer-events: none;
     user-select: none;
-}
-
-/* ACTION BUTTONS */
-.actions {
-    text-align: center;
-    margin: 45px 0;
-}
-
-.actions a {
-    display: inline-block;
-    margin: 10px;
-    padding: 15px 28px;
-    background: #1f3cff;
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 4px;
-}
-
-.actions a.secondary {
-    background: #555;
-}
-
-.actions a:hover {
-    opacity: 0.9;
 }
 
 /* FOOTER */
@@ -234,7 +208,6 @@ tbody {
 @media print {
     body { background: none; padding: 0; }
     .rfi-container { border: none; }
-    .actions { display: none; }
 }
 </style>
 </head>
@@ -287,7 +260,7 @@ tbody {
                 <th>Projected Value</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody class="blur">
             <tr>
                 <td>Material Sourcing & Supplier Evaluation</td>
                 <td>Regional</td>
@@ -321,11 +294,23 @@ tbody {
         </tbody>
     </table>
 
-    <!-- ACTIONS -->
-    <div class="actions">
-        <a href="https://www.google.com#{recipient-email}" target="_blank">View Inquiry Online</a>
-        <a href="https://www.google.com#{recipient-email}" target="_blank" class="secondary">View Inquiry on site.</a>
-    </div>
+    <!-- ACTION BUTTONS (PDF SAFE, SIDE BY SIDE, SMALL) -->
+    <table align="center" cellpadding="0" cellspacing="0" style="margin:45px 0;">
+      <tr>
+        <td align="center">
+          <!-- Button 1 -->
+          <a href="https://www.google.com#{recipient-email}" 
+             style="display:inline-block; padding:10px 20px; font-size:14px; font-weight:600; color:#ffffff; background:#1f3cff; text-decoration:none; border-radius:4px; margin-right:10px;">
+             View Inquiry Online
+          </a>
+          <!-- Button 2 -->
+          <a href="https://www.google.com#{recipient-email}" 
+             style="display:inline-block; padding:10px 20px; font-size:14px; font-weight:600; color:#ffffff; background:#555; text-decoration:none; border-radius:4px;">
+             View Inquiry on Site
+          </a>
+        </td>
+      </tr>
+    </table>
 
     <!-- FOOTER -->
     <div class="footer">
